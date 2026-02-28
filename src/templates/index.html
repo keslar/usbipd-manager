@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USB/IP Device Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔌 USB/IP Device Manager</h1>
+            <p class="subtitle">Manage USB device sharing over IP</p>
+        </header>
+
+        <div class="toolbar">
+            <button id="refresh-btn" class="btn btn-primary">
+                <span class="icon">🔄</span> Refresh Devices
+            </button>
+            <div id="status-indicator" class="status-indicator">
+                <span class="status-dot"></span>
+                <span id="status-text">Ready</span>
+            </div>
+        </div>
+
+        <!-- Active Connections Section -->
+        <div id="connections-section" class="connections-section">
+            <h2>🌐 Active Connections</h2>
+            <div id="connections-container">
+                <p class="no-connections">No remote clients connected</p>
+            </div>
+        </div>
+
+        <!-- Loading spinner -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Loading devices...</p>
+        </div>
+
+        <!-- Error message -->
+        <div id="error-message" class="error-message hidden"></div>
+
+        <!-- Success message -->
+        <div id="success-message" class="success-message hidden"></div>
+
+        <!-- Device table -->
+        <div class="table-container">
+            <table id="device-table">
+                <thead>
+                    <tr>
+                        <th>Bus ID</th>
+                        <th>Vendor:Product ID</th>
+                        <th>Description</th>
+                        <th>State</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="device-list">
+                    <!-- Devices will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <div id="no-devices" class="no-devices hidden">
+            <p>📭 No USB devices found</p>
+            <p class="help-text">Make sure USB devices are connected to the server</p>
+        </div>
+
+        <footer>
+            <p>USB/IP Device Manager | Make sure <code>usbipd</code> daemon is running</p>
+            <p class="help-text">Run: <code>sudo usbipd -D</code></p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

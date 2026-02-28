@@ -1,0 +1,15 @@
+[Unit]
+Description=USB/IP Daemon
+Documentation=man:usbipd(8)
+After=network.target
+
+[Service]
+Type=forking
+ExecStartPre=/sbin/modprobe usbip-host
+ExecStart=/usr/sbin/usbipd -D
+ExecStop=/usr/bin/killall usbipd
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

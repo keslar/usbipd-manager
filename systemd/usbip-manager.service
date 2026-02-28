@@ -1,0 +1,26 @@
+[Unit]
+Description=USB/IP Device Manager Web Application
+Documentation=https://github.com/your-repo/usbip-manager
+After=network.target usbipd.service
+Wants=usbipd.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/usbip-manager
+Environment="PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+ExecStart=/usr/bin/python3 /opt/usbip-manager/app.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Security settings (optional, but recommended)
+# Uncomment these for additional security
+# PrivateTmp=true
+# NoNewPrivileges=true
+# ReadWritePaths=/opt/usbip-manager
+
+[Install]
+WantedBy=multi-user.target
